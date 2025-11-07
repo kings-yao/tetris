@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tetris-backend
+    env: node
+    region: oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      BOT_TOKEN:
+        fromSecret: BOT_TOKEN
+
+  - type: static-site
+    name: tetris-mini-app
+    env: static
+    rootDir: web
+    buildCommand: echo "No build"
